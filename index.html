@@ -123,6 +123,11 @@
       border-radius: var(--radius);
       padding: 14px;
       box-shadow: var(--shadow);
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi.flash {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
     }
     .kpi .k-label { font-size: 0.8rem; color: var(--muted); }
     .kpi .k-value { font-size: 1.45rem; font-weight: 700; color: var(--primary); margin: 4px 0; }
@@ -137,6 +142,18 @@
     .alert-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
     .alert-warn { background: var(--warn-bg); border-color: var(--warn); color: #78350f; }
     .alert-err { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+    .dirty-banner {
+      display: none;
+      padding: 8px 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .dirty-banner.show { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
     th { background: var(--surface-alt); color: var(--primary); font-weight: 700; }
@@ -249,6 +266,10 @@
           <input type="number" id="seedInput" min="1" max="999999" step="1" value="408" />
         </div>
 
+        <div id="dirtyBanner" class="dirty-banner">
+          มีการเปลี่ยนค่าตัวแปร — กดปุ่ม <strong>Run Simulation</strong> เพื่ออัปเดตผลลัพธ์
+        </div>
+
         <div class="btn-row">
           <button type="button" class="btn-primary" id="runBtn">Run Simulation</button>
           <button type="button" class="btn-secondary" id="resetBtn">Reset to Default</button>
@@ -264,7 +285,7 @@
         <ol style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--muted);">
           <li>เลือก Scenario (แนะนำเริ่มที่ Realistic) และรูปแบบพรีเซนเตอร์</li>
           <li>ปรับสัดส่วนแฟนคลับ รายได้ และคะแนนความคุ้นเคย/ความผูกพัน</li>
-          <li>กด <strong>Run Simulation</strong> เพื่อดู WTP ส่วนเพิ่ม โอกาสซื้อ และกรอบราคา IP</li>
+          <li>กด <strong>Run Simulation</strong> เพื่อคำนวณ WTP ส่วนเพิ่ม โอกาสซื้อ และกรอบราคา IP</li>
           <li>กด <strong>บันทึกฉากทัศน์เทียบเคียง</strong> เพื่อเก็บไว้เทียบกับทางเลือกอื่น</li>
           <li>กด <strong>Reset to Default</strong> เพื่อกลับสู่ค่าเริ่มต้น</li>
         </ol>
@@ -273,7 +294,7 @@
 
     <!-- RESULTS DASHBOARD -->
     <section>
-      <div class="kpi-grid">
+      <div class="kpi-grid" id="kpiGrid">
         <div class="kpi">
           <div class="k-label">WTP ส่วนเพิ่มคาดการณ์</div>
           <div class="k-value" id="kpiWtp">+0.00 ฿</div>
@@ -482,7 +503,6 @@ function drawBarChart(rows) {
 
   const maxVal = Math.max(12, ...rows.map(r => r.wtp)) * 1.18;
 
-  // Grid lines
   ctx.strokeStyle = "#e2e8f0";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
@@ -531,14 +551,35 @@ function updateRangeLabels() {
   document.getElementById("freqVal").textContent = parseFloat(document.getElementById("freqRange").value).toFixed(1);
 }
 
+function markDirty() {
+  updateRangeLabels();
+  document.getElementById("dirtyBanner").classList.add("show");
+  document.getElementById("validationMsg").textContent = "ยังไม่ได้อัปเดตผลลัพธ์ — กดปุ่ม Run Simulation";
+}
+
+function flashKpis() {
+  const cards = document.querySelectorAll("#kpiGrid .kpi");
+  cards.forEach(c => {
+    c.classList.remove("flash");
+    void c.offsetWidth;
+    c.classList.add("flash");
+  });
+  setTimeout(() => {
+    cards.forEach(c => c.classList.remove("flash"));
+  }, 450);
+}
+
 function runSimulation() {
   updateRangeLabels();
+  document.getElementById("dirtyBanner").classList.remove("show");
+
   const inp = readInputs();
   const vMsg = document.getElementById("validationMsg");
+  const nowStr = new Date().toLocaleTimeString("th-TH");
   if (!inp.valid) {
     vMsg.innerHTML = '<span style="color:#b91c1c;font-weight:600;">' + inp.errors.join(" | ") + '</span>';
   } else {
-    vMsg.textContent = "ตรวจสอบ Input ผ่านแล้ว (คำนวณแบบ Client-side)";
+    vMsg.innerHTML = `<span style="color:#0f766e;font-weight:600;">รันจำลองเสร็จสิ้น (${nowStr}) | Seed: ${inp.seed} (400 รอบ)</span>`;
   }
 
   const sc = MODEL.scenarios[inp.scenario];
@@ -575,7 +616,6 @@ function runSimulation() {
   const t0 = rows.find(r => r.key === "T0");
   const t1 = rows.find(r => r.key === "T1");
 
-  // Parametric Monte Carlo 90% interval on WTP (using SE of main presenter term)
   const rng = mulberry32(inp.seed);
   const seTerm = inp.presenter === "T2"
     ? sc.ols.terms.mascot.se
@@ -598,7 +638,6 @@ function runSimulation() {
   document.getElementById("kpiTotalPrem").textContent = Math.round(active.totalPrem).toLocaleString("th-TH") + " ฿";
   document.getElementById("kpiRangeMc").textContent = "MC 90%: " + Math.round(p05).toLocaleString("th-TH") + "–" + Math.round(p95).toLocaleString("th-TH") + " ฿";
 
-  // Comparison table
   const tbody = document.getElementById("compTableBody");
   tbody.innerHTML = rows.map(r => `
     <tr style="${r.key === inp.presenter ? 'background:#f0fdfa;font-weight:600;' : ''}">
@@ -610,7 +649,6 @@ function runSimulation() {
     </tr>
   `).join("");
 
-  // Group table
   const t2 = rows.find(r => r.key === "T2");
   const gRows = [
     { name: "กลุ่มแฟนคลับ GMMTV (G=1)", t0: t0.w1, t1: t1.w1, t2: t2.w1 },
@@ -636,6 +674,7 @@ function runSimulation() {
     `จึงเหมาะใช้เป็นฐานประกอบการเจรจา IP Licensing เมื่อกลุ่มเป้าหมายมีฐานแฟนคลับเข้มข้น`;
 
   drawBarChart(rows);
+  flashKpis();
   return { inp, active, t0, t1 };
 }
 
@@ -686,8 +725,10 @@ document.getElementById("runBtn").addEventListener("click", runSimulation);
 document.getElementById("resetBtn").addEventListener("click", resetDefaults);
 document.getElementById("saveBtn").addEventListener("click", saveScenario);
 
-["scenarioSelect", "presenterSelect", "fandomRange", "famRange", "attRange", "freqRange"].forEach(id => {
-  document.getElementById(id).addEventListener("input", runSimulation);
+// แบบที่ 2: เปลี่ยนค่าแล้วจะยังไม่รันทันที แต่ขึ้นป้ายแจ้งเตือนให้กด Run Simulation
+["scenarioSelect", "presenterSelect", "fandomRange", "incomeInput", "famRange", "attRange", "freqRange", "volumeInput", "seedInput"].forEach(id => {
+  document.getElementById(id).addEventListener("input", markDirty);
+  document.getElementById(id).addEventListener("change", markDirty);
 });
 
 runSimulation();
