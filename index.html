@@ -26,14 +26,22 @@
   --radius: 14px;
   --shadow: 0 6px 22px rgba(15, 76, 92, 0.09);
 }
+* { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Sarabun", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
 header {
-  width: 100%;
-  background: linear-gradient(120deg, #091d34 0%, #0f4c5c 54%, #0d9488 100%);
-  color: #fff;
-  padding: 20px 0;
-  border-bottom: 3px solid #cbd5e1;
-  box-shadow: 0 6px 22px rgba(9, 29, 52, 0.22);
-}
+      width: 100%;
+      background: linear-gradient(120deg, #091d34 0%, #0f4c5c 54%, #0d9488 100%);
+      color: #fff;
+      padding: 20px 0;
+      border-bottom: 3px solid #cbd5e1;
+      box-shadow: 0 6px 22px rgba(9, 29, 52, 0.22);
+    }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
     .container-narrow { max-width: 720px; margin: 0 auto; padding: 0 16px; }
     .header-top {
