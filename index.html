@@ -6,15 +6,17 @@
   <title>GMMTV Mascot WTP &amp; IP Licensing DSS — Econ408</title>
   <style>
     :root {
-  --bg: #f1f5f9;
+  --bg: #f3f7f8;
   --surface: #ffffff;
-  --surface-alt: #f4f9f8;
+  --surface-alt: #f6fafb;
   --text: #0f172a;
   --muted: #475569;
   --border: #cbd5e1;
   --primary: #0f4c5c;
-  --primary-light: #1b6b7a;
-  --accent: #0d9488;
+  --primary-light: #166578;
+  --accent: #94a3b8;
+  --gold-soft: #e6f4f1;
+  --silver-grad: linear-gradient(135deg, #cbd5e1 0%, #f8fafc 48%, #94a3b8 100%);
   --warn: #b45309;
   --warn-bg: #fffbeb;
   --danger: #b91c1c;
@@ -22,13 +24,15 @@
   --ok: #0f766e;
   --ok-bg: #f0fdfa;
   --radius: 14px;
-  --shadow: 0 4px 16px rgba(15, 76, 92, 0.07);
+  --shadow: 0 6px 22px rgba(15, 76, 92, 0.09);
 }
 header {
-  background: linear-gradient(135deg, #0b2545 0%, #0f4c5c 55%, #0d9488 100%);
+  width: 100%;
+  background: linear-gradient(120deg, #091d34 0%, #0f4c5c 54%, #0d9488 100%);
   color: #fff;
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
+  padding: 20px 0;
+  border-bottom: 3px solid #cbd5e1;
+  box-shadow: 0 6px 22px rgba(9, 29, 52, 0.22);
 }
     .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
     .container-narrow { max-width: 720px; margin: 0 auto; padding: 0 16px; }
@@ -142,7 +146,7 @@ header {
     .btn-primary:hover { background: var(--primary-light); }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
     .btn-secondary:hover { background: #cbd5e1; }
-    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent { background: linear-gradient(135deg, #cbd5e1 0%, #f8fafc 48%, #94a3b8 100%); color: #091d34; border: 1px solid #94a3b8; }
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -219,20 +223,20 @@ header {
     .submit-status { margin-top: 10px; font-size: 0.88rem; font-weight: 600; }
 
     /* Summary chip bar on result page */
-    .param-summary {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: #1e3a5f;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+   .param-summary {
+  background: linear-gradient(90deg, #091d34 0%, #0f4c5c 65%, #0d9488 100%);
+  border: 1px solid #cbd5e1;
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
   </style>
 </head>
 <body>
