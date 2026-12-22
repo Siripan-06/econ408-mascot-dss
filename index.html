@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GMMTV Mascot WTP &amp; IP Licensing DSS — Econ408 Assignment 4.2</title>
+  <title>GMMTV Mascot WTP &amp; IP Licensing DSS — Econ408</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -21,7 +21,7 @@
       --danger-bg: #fef2f2;
       --ok: #15803d;
       --ok-bg: #f0fdf4;
-      --radius: 12px;
+      --radius: 14px;
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; }
@@ -35,73 +35,116 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, #0f243e 100%);
       color: #fff;
-      padding: 24px 20px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
-    .container {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 16px;
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    .container-narrow { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    header h1 { margin: 0 0 6px; font-size: 1.55rem; font-weight: 700; }
-    header p { margin: 0; color: #dbeafe; font-size: 0.95rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .badge {
+    header h1 { margin: 0; font-size: 1.35rem; font-weight: 700; }
+    header p { margin: 2px 0 0; color: #dbeafe; font-size: 0.88rem; }
+    .user-chip {
       background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-chip button {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
       padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+    main { padding: 24px 0 48px; }
+    .hidden { display: none !important; }
+
+    /* Step progress bar */
+    .step-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: var(--muted);
     }
-    main { padding: 22px 0 44px; }
-    .grid-main {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
-      align-items: start;
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
     }
-    @media (max-width: 960px) {
-      .grid-main { grid-template-columns: 1fr; }
+    .step-pill.done {
+      background: #ccfbf1;
+      color: #0f766e;
     }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
     .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
+      margin: 0 0 14px;
+      font-size: 1.12rem;
       color: var(--primary);
       border-bottom: 2px solid #e2e8f0;
       padding-bottom: 8px;
     }
-    .card h3 { margin: 14px 0 8px; font-size: 0.98rem; color: var(--text); }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
-    .hint { font-size: 0.78rem; color: var(--muted); }
-    select, input[type="number"], input[type="range"] {
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 18px;
+    }
+    .form-full { grid-column: 1 / -1; }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .form-group { margin-bottom: 4px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    select, input[type="number"], input[type="text"], input[type="range"], textarea {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       background: #fff;
+      font-family: inherit;
     }
     input[type="range"] { padding: 4px 0; border: none; background: transparent; }
     .range-row { display: flex; align-items: center; gap: 10px; }
-    .range-val { min-width: 64px; text-align: right; font-weight: 700; color: var(--primary); font-size: 0.9rem; }
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .range-val { min-width: 54px; text-align: right; font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
     button {
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
+      padding: 11px 16px;
+      font-size: 0.95rem;
       font-weight: 600;
       transition: 0.15s ease;
+      font-family: inherit;
     }
     .btn-primary { background: var(--primary); color: #fff; flex: 1; }
     .btn-primary:hover { background: var(--primary-light); }
@@ -123,17 +166,12 @@
       border-radius: var(--radius);
       padding: 14px;
       box-shadow: var(--shadow);
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .kpi.flash {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
     }
     .kpi .k-label { font-size: 0.8rem; color: var(--muted); }
     .kpi .k-value { font-size: 1.45rem; font-weight: 700; color: var(--primary); margin: 4px 0; }
     .kpi .k-sub { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
     .alert {
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
       font-size: 0.88rem;
       margin-bottom: 14px;
@@ -142,18 +180,6 @@
     .alert-ok { background: var(--ok-bg); border-color: var(--ok); color: #14532d; }
     .alert-warn { background: var(--warn-bg); border-color: var(--warn); color: #78350f; }
     .alert-err { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
-    .dirty-banner {
-      display: none;
-      padding: 8px 12px;
-      margin-top: 10px;
-      border-radius: 8px;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-    .dirty-banner.show { display: block; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
     th { background: var(--surface-alt); color: var(--primary); font-weight: 700; }
@@ -170,66 +196,149 @@
       display: flex;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    details summary { cursor: pointer; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+    details summary { cursor: pointer; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
     code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; }
+
+    /* Rating 0-10 buttons */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 6px;
+      margin: 8px 0 6px;
+    }
+    @media (max-width: 640px) {
+      .score-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .score-btn {
+      padding: 8px 0;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .score-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .submit-status { margin-top: 10px; font-size: 0.88rem; font-weight: 600; }
+
+    /* Summary chip bar on result page */
+    .param-summary {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a5f;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
+
 <header>
   <div class="container">
-    <h1>GMMTV Mascot WTP &amp; IP Licensing Decision Support System (DSS)</h1>
-    <p>ระบบสนับสนุนการตัดสินใจเชิงโต้ตอบจากผลการศึกษา Econ408 (บทที่ 1–5, MVSD V1.0 — ข้อมูลสังเคราะห์)</p>
-    <div class="badge-row">
-      <span class="badge">Client-Side Computing (No Backend / No API Key)</span>
-      <span class="badge">สินค้าฐาน: ชาเขียวพร้อมดื่ม 20 บาท</span>
-      <span class="badge">OLS (HC3) + Logit Simulation</span>
+    <div class="header-top">
+      <div>
+        <h1>GMMTV Mascot WTP &amp; IP Licensing DSS</h1>
+        <p>จำลองความเต็มใจที่จะจ่าย (WTP) — สินค้าฐานชาเขียว 20 บาท (Econ408)</p>
+      </div>
+      <div class="user-chip hidden" id="userChip">
+        <span id="userBadge">ผู้ประเมิน: -</span>
+        <button type="button" id="editUserBtn">แก้ไข</button>
+      </div>
     </div>
   </div>
 </header>
 
-<main class="container">
-  <div id="statusBanner" class="alert alert-warn">
-    <strong>หมายเหตุสำคัญ:</strong> แบบจำลองนี้คำนวณจากพารามิเตอร์เชิงประมาณค่าในบทที่ 4–5 (ข้อมูลสังเคราะห์ MVSD V1.0) ไม่ใช่ข้อมูลการสำรวจตลาดจริง และไม่ถือเป็นการอนุมานความคุ้มค่าทางการค้าแบบรับประกันผล
+<main>
+  <!-- STEP INDICATOR -->
+  <div class="step-bar">
+    <span class="step-pill active" id="pill1">1. ลงทะเบียน</span>
+    <span class="step-pill" id="pill2">2. ปรับค่าตัวแปร</span>
+    <span class="step-pill" id="pill3">3. ผลจำลอง &amp; ประเมินคะแนน</span>
   </div>
 
-  <div class="grid-main">
-    <!-- INPUT PANEL -->
-    <aside>
-      <div class="card">
-        <h2>แผงกำหนดตัวแปร (Input Panel)</h2>
+  <!-- ================================================= -->
+  <!-- PAGE 1: STUDENT REGISTRATION                      -->
+  <!-- ================================================= -->
+  <section id="pageRegister" class="container-narrow">
+    <div class="card">
+      <h2>ลงทะเบียนก่อนเริ่มใช้งาน</h2>
+      <p class="hint" style="margin:0 0 14px;font-size:0.9rem;">
+        กรอกชื่อ–นามสกุลและรหัสนักศึกษา เพื่อบันทึกคะแนนประเมินเข้า Google Sheet หลังทดลองใช้งาน
+      </p>
+      <form id="gateForm">
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="gateName">ชื่อ–นามสกุล *</label>
+          <input type="text" id="gateName" required placeholder="เช่น นางสาวสิริพรรณ ใจอินถา" />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="gateStudentId">รหัสนักศึกษา *</label>
+          <input type="text" id="gateStudentId" required placeholder="เช่น 671610xxx" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">ถัดไป → ปรับค่าตัวแปร</button>
+        <div id="gateError" class="hint" style="color:#b91c1c;margin-top:8px;"></div>
+      </form>
+    </div>
+  </section>
 
+  <!-- ================================================= -->
+  <!-- PAGE 2: CLEAN INPUT PANEL (SINGLE PAGE)           -->
+  <!-- ================================================= -->
+  <section id="pageInput" class="container-narrow hidden">
+    <div class="card">
+      <h2>ปรับค่าตัวแปรที่ต้องการจำลอง</h2>
+      <p class="hint" style="margin:0 0 16px;font-size:0.88rem;">
+        เลือกหรือเลื่อนปรับค่าด้านล่าง แล้วกด <strong>Run Simulation</strong> เพื่อดูผลลัพธ์
+      </p>
+
+      <div class="form-grid">
         <div class="form-group">
-          <label for="scenarioSelect">สถานการณ์จำลอง (Scenario)</label>
+          <label for="scenarioSelect">สถานการณ์ (Scenario)</label>
           <select id="scenarioSelect">
-            <option value="Scenario_1_Ideal">Scenario 1: Ideal (R² = 0.8682, สมดุลครบ)</option>
-            <option value="Scenario_2_Realistic" selected>Scenario 2: Realistic (R² = 0.7248, สมดุลครบ)</option>
-            <option value="Scenario_3_Adverse">Scenario 3: Adverse (R² = 0.6727, มี Attrition/เพศไม่สมดุล)</option>
+            <option value="Scenario_1_Ideal">Scenario 1: Ideal</option>
+            <option value="Scenario_2_Realistic" selected>Scenario 2: Realistic (แนะนำ)</option>
+            <option value="Scenario_3_Adverse">Scenario 3: Adverse</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label for="presenterSelect">รูปแบบพรีเซนเตอร์ที่ต้องการประเมิน</label>
+          <label for="presenterSelect">รูปแบบพรีเซนเตอร์</label>
           <select id="presenterSelect">
-            <option value="T2" selected>T2: มาสคอต GMMTV (Mascot)</option>
-            <option value="T1">T1: ศิลปินจริง GMMTV (Artist)</option>
-            <option value="T0">T0: ไม่มีพรีเซนเตอร์ (Control / Baseline)</option>
+            <option value="T2" selected>T2: มาสคอต GMMTV</option>
+            <option value="T1">T1: ศิลปินจริง GMMTV</option>
+            <option value="T0">T0: ไม่มีพรีเซนเตอร์</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="fandomRange">สัดส่วนกลุ่มแฟนคลับ GMMTV (G_fandom)</label>
+        <div class="form-group form-full">
+          <label for="fandomRange">สัดส่วนแฟนคลับ GMMTV</label>
           <div class="range-row">
             <input type="range" id="fandomRange" min="0" max="1" step="0.05" value="0.50" />
             <span class="range-val" id="fandomVal">50%</span>
           </div>
-          <div class="hint">0% = ตลาดทั่วไปทั้งหมด, 100% = กลุ่มแฟนคลับทั้งหมด</div>
+          <div class="hint">0% = คนทั่วไปทั้งหมด · 100% = แฟนคลับทั้งหมด</div>
         </div>
 
         <div class="form-group">
-          <label for="incomeInput">รายได้เฉลี่ยต่อเดือน (พันบาท: income_k)</label>
+          <label for="incomeInput">รายได้ต่อเดือน (พันบาท)</label>
           <input type="number" id="incomeInput" min="0" max="500" step="1" value="25" />
-          <div class="hint">ช่วงแนะนำ: 5–150 (เช่น 25 = 25,000 บาท/เดือน)</div>
+          <div class="hint">เช่น 25 = 25,000 บาท</div>
+        </div>
+
+        <div class="form-group">
+          <label for="volumeInput">ปริมาณขาย (ขวด)</label>
+          <input type="number" id="volumeInput" min="1" max="10000000" step="100" value="10000" />
         </div>
 
         <div class="form-group">
@@ -257,140 +366,146 @@
         </div>
 
         <div class="form-group">
-          <label for="volumeInput">ปริมาณขายจำลอง (หน่วย/ขวด)</label>
-          <input type="number" id="volumeInput" min="1" max="10000000" step="100" value="10000" />
-        </div>
-
-        <div class="form-group">
-          <label for="seedInput">Random Seed (สำหรับการจำลองซ้ำ Monte Carlo เบา)</label>
+          <label for="seedInput">Random Seed</label>
           <input type="number" id="seedInput" min="1" max="999999" step="1" value="408" />
-        </div>
-
-        <div id="dirtyBanner" class="dirty-banner">
-          มีการเปลี่ยนค่าตัวแปร — กดปุ่ม <strong>Run Simulation</strong> เพื่ออัปเดตผลลัพธ์
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn-primary" id="runBtn">Run Simulation</button>
-          <button type="button" class="btn-secondary" id="resetBtn">Reset to Default</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-accent" id="saveBtn">บันทึกฉากทัศน์เทียบเคียง</button>
-        </div>
-        <div id="validationMsg" class="hint" style="margin-top:8px;"></div>
-      </div>
-
-      <div class="card">
-        <h2>คำแนะนำการใช้งาน</h2>
-        <ol style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--muted);">
-          <li>เลือก Scenario (แนะนำเริ่มที่ Realistic) และรูปแบบพรีเซนเตอร์</li>
-          <li>ปรับสัดส่วนแฟนคลับ รายได้ และคะแนนความคุ้นเคย/ความผูกพัน</li>
-          <li>กด <strong>Run Simulation</strong> เพื่อคำนวณ WTP ส่วนเพิ่ม โอกาสซื้อ และกรอบราคา IP</li>
-          <li>กด <strong>บันทึกฉากทัศน์เทียบเคียง</strong> เพื่อเก็บไว้เทียบกับทางเลือกอื่น</li>
-          <li>กด <strong>Reset to Default</strong> เพื่อกลับสู่ค่าเริ่มต้น</li>
-        </ol>
-      </div>
-    </aside>
-
-    <!-- RESULTS DASHBOARD -->
-    <section>
-      <div class="kpi-grid" id="kpiGrid">
-        <div class="kpi">
-          <div class="k-label">WTP ส่วนเพิ่มคาดการณ์</div>
-          <div class="k-value" id="kpiWtp">+0.00 ฿</div>
-          <div class="k-sub" id="kpiPriceEq">ราคาเทียบเท่า: 20.00 ฿</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">โอกาสตัดสินใจซื้อ (Logit)</div>
-          <div class="k-value" id="kpiProb">0.0%</div>
-          <div class="k-sub" id="kpiExpectedBuy">คาดการณ์ผู้ซื้อ: 0 หน่วย</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">ส่วนต่าง vs ไม่มีพรีเซนเตอร์</div>
-          <div class="k-value" id="kpiDiffT0">+0.00 ฿</div>
-          <div class="k-sub" id="kpiDiffT1">vs ศิลปินจริง: +0.00 ฿</div>
-        </div>
-        <div class="kpi">
-          <div class="k-label">กรอบมูลค่าส่วนเพิ่มรวม</div>
-          <div class="k-value" id="kpiTotalPrem">0 ฿</div>
-          <div class="k-sub" id="kpiRangeMc">MC 90%: -</div>
+          <div class="hint">คงค่าเริ่มต้น 408 ได้เลย</div>
         </div>
       </div>
 
-      <div class="card">
-        <h2>การเปรียบเทียบ 3 รูปแบบพรีเซนเตอร์ (T0 vs T1 vs T2)</h2>
-        <div class="chart-wrap">
-          <canvas id="barChart" width="760" height="290"></canvas>
-        </div>
-        <div style="overflow-x:auto; margin-top:12px;">
-          <table>
-            <thead>
-              <tr>
-                <th>เงื่อนไข</th>
-                <th class="num">WTP ส่วนเพิ่ม (฿)</th>
-                <th class="num">ราคาเทียบเท่า (฿)</th>
-                <th class="num">P(Buy) Logit</th>
-                <th class="num">มูลค่าส่วนเพิ่มรวม (฿)</th>
-              </tr>
-            </thead>
-            <tbody id="compTableBody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div id="validationMsg" class="hint" style="margin-top:10px;color:#b91c1c;"></div>
 
-      <div class="card">
-        <h2>ความแตกต่างระหว่างแฟนคลับ (G=1) และผู้บริโภคทั่วไป (G=0)</h2>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>กลุ่มผู้บริโภค</th>
-                <th class="num">T0 Control (฿)</th>
-                <th class="num">T1 Artist (฿)</th>
-                <th class="num">T2 Mascot (฿)</th>
-                <th class="num">ต่าง T2–T0 (฿)</th>
-                <th class="num">ต่าง T2–T1 (฿)</th>
-              </tr>
-            </thead>
-            <tbody id="groupTableBody"></tbody>
-          </table>
-        </div>
-        <p id="resultNarrative" style="margin:12px 0 0; font-size:0.92rem; color:#1e293b;"></p>
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="resetBtn">Reset ค่าเริ่มต้น</button>
+        <button type="button" class="btn-primary" id="runBtn">Run Simulation →</button>
       </div>
+    </div>
+  </section>
 
-      <div class="card">
-        <h2>ฉากทัศน์ที่บันทึกไว้เพื่อเปรียบเทียบ</h2>
-        <div id="savedList" class="saved-list"><span class="hint">ยังไม่มีฉากทัศน์ที่บันทึก</span></div>
-      </div>
+  <!-- ================================================= -->
+  <!-- PAGE 3: FULL RESULTS & EVALUATION                 -->
+  <!-- ================================================= -->
+  <section id="pageResult" class="container hidden">
+    <div class="param-summary">
+      <div id="paramSummaryText">ค่าที่เลือก: -</div>
+      <button type="button" class="btn-secondary" id="backToInputBtn" style="padding:7px 14px;font-size:0.86rem;">← กลับไปปรับค่าใหม่</button>
+    </div>
 
-      <div class="card">
-        <details>
-          <summary>สมการแบบจำลอง สมมติฐาน และข้อจำกัด (Model &amp; Limitations)</summary>
-          <p style="font-size:0.88rem; margin:6px 0;">
-            <strong>สมการ OLS (สมการ 3.5):</strong>
-            <code>Y_wtp = β0 + β1(Mascot) + β2(Artist) + β3(G) + β4(Mascot×G) + β5(Artist×G) + γ'X</code>
-            (คำนวณแบบถ่วงน้ำหนักด้วยสัดส่วนแฟนคลับ <code>G_fandom</code> ในแดชบอร์ด และแสดงค่าอ้างอิง ATE/CATE จากตารางที่ 4.3)
-          </p>
-          <p style="font-size:0.88rem; margin:6px 0;">
-            <strong>สมการ Logit (Y_buy):</strong>
-            <code>P(Buy = 1) = 1 / (1 + exp(-z))</code> โดยใช้ค่าสัมประสิทธิ์ Logit ของ Scenario ที่เลือก
-          </p>
-          <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem; color:var(--muted);">
-            <li><strong>แหล่งที่มาของค่า:</strong> ตัวเลขทั้งหมดนำมาจากตาราง 4.1–4.5 ในไฟล์ <code>Econ408_Chapter1-5_Mascot_GMMTV.pdf</code> (ข้อมูลสังเคราะห์ MVSD V1.0)</li>
-            <li><strong>สมมติฐานเพิ่มเติมของ DSS:</strong> การคำนวณมูลค่าส่วนเพิ่มรวม (<code>Volume × WTP × P(Buy)</code>) และช่วงความไม่แน่นอน Monte Carlo แบบ Parametric (ใช้ SE ของ OLS) เป็นส่วนเสริมเพื่อการจำลอง ไม่ใช่ผลจากรายงานวิจัยโดยตรง</li>
-            <li><strong>ข้อจำกัด:</strong> Scenario 3 มี Differential Attrition (T0 = 88.70%) และเพศไม่สมดุล (p = 0.0303) ไม่สะท้อน Hypothetical Bias และไม่รวมต้นทุนค่าลิขสิทธิ์/ค่าจ้างจริง</li>
-          </ul>
-          <p style="font-size:0.84rem; color:var(--muted); margin-top:8px;">
-            ผู้พัฒนา: นักศึกษาวิชา Econ408 (Research Method in Economics) | อ้างอิง: โครงร่างและรายงานวิจัย Mascot GMMTV (บทที่ 1–5)
-          </p>
-        </details>
+    <div id="statusBanner" class="alert alert-warn"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="k-label">WTP ส่วนเพิ่มคาดการณ์</div>
+        <div class="k-value" id="kpiWtp">+0.00 ฿</div>
+        <div class="k-sub" id="kpiPriceEq">ราคาเทียบเท่า: 20.00 ฿</div>
       </div>
-    </section>
-  </div>
+      <div class="kpi">
+        <div class="k-label">โอกาสตัดสินใจซื้อ (Logit)</div>
+        <div class="k-value" id="kpiProb">0.0%</div>
+        <div class="k-sub" id="kpiExpectedBuy">คาดการณ์ผู้ซื้อ: 0 หน่วย</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">ส่วนต่าง vs ไม่มีพรีเซนเตอร์</div>
+        <div class="k-value" id="kpiDiffT0">+0.00 ฿</div>
+        <div class="k-sub" id="kpiDiffT1">vs ศิลปินจริง: +0.00 ฿</div>
+      </div>
+      <div class="kpi">
+        <div class="k-label">กรอบมูลค่าส่วนเพิ่มรวม</div>
+        <div class="k-value" id="kpiTotalPrem">0 ฿</div>
+        <div class="k-sub" id="kpiRangeMc">MC 90%: -</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h2 style="margin:0;border:none;padding:0;">การเปรียบเทียบ 3 รูปแบบพรีเซนเตอร์ (T0 vs T1 vs T2)</h2>
+        <button type="button" class="btn-accent" id="saveBtn" style="padding:7px 12px;font-size:0.84rem;">+ บันทึกฉากทัศน์นี้</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="barChart" width="760" height="290"></canvas>
+      </div>
+      <div style="overflow-x:auto; margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>เงื่อนไข</th>
+              <th class="num">WTP ส่วนเพิ่ม (฿)</th>
+              <th class="num">ราคาเทียบเท่า (฿)</th>
+              <th class="num">P(Buy) Logit</th>
+              <th class="num">มูลค่าส่วนเพิ่มรวม (฿)</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>ความแตกต่างระหว่างแฟนคลับ (G=1) และผู้บริโภคทั่วไป (G=0)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>กลุ่มผู้บริโภค</th>
+              <th class="num">T0 Control (฿)</th>
+              <th class="num">T1 Artist (฿)</th>
+              <th class="num">T2 Mascot (฿)</th>
+              <th class="num">ต่าง T2–T0 (฿)</th>
+              <th class="num">ต่าง T2–T1 (฿)</th>
+            </tr>
+          </thead>
+          <tbody id="groupTableBody"></tbody>
+        </table>
+      </div>
+      <p id="resultNarrative" style="margin:12px 0 0; font-size:0.92rem; color:#1e293b;"></p>
+    </div>
+
+    <!-- POST-SIMULATION RATING 0-10 -> GOOGLE SHEET -->
+    <div class="card">
+      <h2>ประเมินผลการใช้งาน DSS (0–10 คะแนน)</h2>
+      <div class="form-group">
+        <label>คะแนนประเมินภาพรวมระบบ DSS (0 = ใช้งานไม่ได้, 10 = สมบูรณ์และใช้งานง่ายมาก) *</label>
+        <div class="score-grid" id="scoreGrid"></div>
+        <div class="hint">คะแนนที่เลือก: <strong id="selectedScoreText">ยังไม่ได้เลือก</strong></div>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label for="commentInput">ข้อเสนอแนะเพิ่มเติม (ไม่บังคับ)</label>
+        <textarea id="commentInput" rows="2" placeholder="พิมพ์ข้อเสนอแนะสั้น ๆ ได้ที่นี่..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="submitEvalBtn">ส่งผลประเมินเข้า Google Sheet</button>
+      </div>
+      <div id="submitStatus" class="submit-status"></div>
+    </div>
+
+    <div class="card">
+      <h2>ฉากทัศน์ที่บันทึกไว้เพื่อเปรียบเทียบ</h2>
+      <div id="savedList" class="saved-list"><span class="hint">ยังไม่มีฉากทัศน์ที่บันทึก</span></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>สมการแบบจำลอง สมมติฐาน และข้อจำกัด (Model &amp; Limitations)</summary>
+        <p style="font-size:0.88rem; margin:6px 0;">
+          <strong>สมการ OLS (สมการ 3.5):</strong>
+          <code>Y_wtp = β0 + β1(Mascot) + β2(Artist) + β3(G) + β4(Mascot×G) + β5(Artist×G) + γ'X</code>
+        </p>
+        <p style="font-size:0.88rem; margin:6px 0;">
+          <strong>สมการ Logit (Y_buy):</strong>
+          <code>P(Buy = 1) = 1 / (1 + exp(-z))</code>
+        </p>
+        <p style="font-size:0.86rem; color:var(--muted); margin:6px 0 0;">
+          ข้อมูลทั้งหมดเป็นข้อมูลสังเคราะห์ MVSD V1.0 เพื่อการศึกษาวิชา Econ408 (Scenario 3 มี Differential Attrition T0 = 88.70% และเพศไม่สมดุล p = 0.0303)
+        </p>
+      </details>
+    </div>
+  </section>
 </main>
 
 <script>
-const MODEL = {"basePrice": 20.0, "scenarios": {"Scenario_1_Ideal": {"label": "Scenario 1: Ideal Conditions", "n_total": 360, "n_completed": 360, "manip_pass": 1.0, "complete_rate": {"T0": 1.0, "T1": 1.0, "T2": 1.0}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.8682, "terms": {"intercept": {"est": 1.6117, "se": 0.5563, "p": 0.0038, "true": 1.5, "bias": 0.1117, "ci_ok": true}, "mascot": {"est": 2.0601, "se": 0.3599, "p": 0.0, "true": 1.8, "bias": 0.2601, "ci_ok": true}, "artist": {"est": 2.2596, "se": 0.3885, "p": 0.0, "true": 1.4, "bias": 0.8596, "ci_ok": false}, "g_fandom": {"est": 1.4989, "se": 0.6241, "p": 0.0163, "true": 0.6, "bias": 0.8989, "ci_ok": true}, "mascot_g": {"est": 6.4032, "se": 0.5217, "p": 0.0, "true": 6.4, "bias": 0.0032, "ci_ok": true}, "artist_g": {"est": 5.1936, "se": 0.5395, "p": 0.0, "true": 5.8, "bias": 0.6064, "ci_ok": true}, "income_k": {"est": 0.0761, "se": 0.0105, "p": 0.0}, "familiarity": {"est": 0.7793, "se": 0.1541, "p": 0.0}, "attachment": {"est": 0.6202, "se": 0.1502, "p": 0.0}, "purchase_freq": {"est": 0.2381, "se": 0.0753, "p": 0.0016}}}, "logit": {"pseudo_r2": 0.1248, "n_obs": 360, "terms": {"intercept": {"est": 0.3553, "se": 0.6636, "p": 0.5924}, "mascot": {"est": 0.643, "se": 0.3941, "p": 0.1028}, "artist": {"est": 0.9225, "se": 0.4311, "p": 0.0324}, "g_fandom": {"est": 1.2269, "se": 0.7954, "p": 0.123}, "mascot_g": {"est": 0.4916, "se": 0.8051, "p": 0.5414}, "artist_g": {"est": 0.9289, "se": 1.1629, "p": 0.4244}, "income_k": {"est": -0.0042, "se": 0.0146, "p": 0.7715}, "familiarity": {"est": 0.1288, "se": 0.2118, "p": 0.5431}, "attachment": {"est": -0.0125, "se": 0.2084, "p": 0.9522}}}, "ref_effects": {"wtp_ate_2_0": {"est": 5.3015, "se": 0.5992, "p": 0.0, "ci": [4.1271, 6.4758]}, "wtp_ate_2_1": {"est": 1.0853, "se": 0.7571, "p": 0.1531, "ci": [-0.3986, 2.5692]}, "wtp_cate_2_0_g0": {"est": 1.9004, "se": 0.3953, "p": 0.0, "ci": [1.1256, 2.6752]}, "wtp_cate_2_0_g1": {"est": 8.4328, "se": 0.4338, "p": 0.0, "ci": [7.5825, 9.2831]}, "wtp_cate_2_1_g1": {"est": 0.8981, "se": 0.4459, "p": 0.0465, "ci": [0.0242, 1.772]}, "buy_ate_2_0": {"est": 0.1071, "se": 0.0495, "p": 0.0315, "ci": [0.0101, 0.2042]}}}, "Scenario_2_Realistic": {"label": "Scenario 2: Realistic Conditions", "n_total": 360, "n_completed": 347, "manip_pass": 0.9194, "complete_rate": {"T0": 0.9655, "T1": 0.9535, "T2": 0.9739}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.7248, "terms": {"intercept": {"est": 1.5958, "se": 0.9097, "p": 0.0794, "true": 1.5, "bias": 0.0958, "ci_ok": true}, "mascot": {"est": 2.1227, "se": 0.4487, "p": 0.0, "true": 1.8, "bias": 0.3227, "ci_ok": true}, "artist": {"est": 1.7263, "se": 0.4404, "p": 0.0001, "true": 1.4, "bias": 0.3263, "ci_ok": true}, "g_fandom": {"est": 3.0199, "se": 1.0236, "p": 0.0032, "true": 0.6, "bias": 2.4199, "ci_ok": false}, "mascot_g": {"est": 5.1467, "se": 0.9316, "p": 0.0, "true": 6.4, "bias": 1.2533, "ci_ok": true}, "artist_g": {"est": 5.0522, "se": 0.9315, "p": 0.0, "true": 5.8, "bias": 0.7478, "ci_ok": true}, "income_k": {"est": 0.1296, "se": 0.0215, "p": 0.0}, "familiarity": {"est": 0.4822, "se": 0.2718, "p": 0.076}, "attachment": {"est": 0.6257, "se": 0.2562, "p": 0.0146}, "purchase_freq": {"est": 0.1108, "se": 0.1071, "p": 0.3006}}}, "logit": {"pseudo_r2": 0.1392, "n_obs": 318, "terms": {"intercept": {"est": -0.7464, "se": 0.6437, "p": 0.2462}, "mascot": {"est": 0.4602, "se": 0.4173, "p": 0.2701}, "artist": {"est": 0.0262, "se": 0.4028, "p": 0.9482}, "g_fandom": {"est": 0.2264, "se": 0.8287, "p": 0.7847}, "mascot_g": {"est": 1.7649, "se": 1.1615, "p": 0.1286}, "artist_g": {"est": 0.7329, "se": 0.7314, "p": 0.3163}, "income_k": {"est": 0.0225, "se": 0.0174, "p": 0.1967}, "familiarity": {"est": 0.1969, "se": 0.227, "p": 0.3857}, "attachment": {"est": 0.2268, "se": 0.1983, "p": 0.2527}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.4991, "se": 0.7657, "p": 0.0, "ci": [2.9983, 5.9999]}, "wtp_ate_2_1": {"est": -0.2725, "se": 0.8922, "p": 0.7603, "ci": [-2.0212, 1.4762]}, "wtp_cate_2_0_g0": {"est": 1.75, "se": 0.4647, "p": 0.0003, "ci": [0.8392, 2.6608]}, "wtp_cate_2_0_g1": {"est": 7.4204, "se": 0.8287, "p": 0.0, "ci": [5.7962, 9.0447]}, "wtp_cate_2_1_g1": {"est": 0.5214, "se": 0.8567, "p": 0.5441, "ci": [-1.1578, 2.2006]}, "buy_ate_2_0": {"est": 0.1149, "se": 0.058, "p": 0.0488, "ci": [0.0013, 0.2285]}}}, "Scenario_3_Adverse": {"label": "Scenario 3: Adverse Conditions", "n_total": 360, "n_completed": 336, "manip_pass": 0.8722, "complete_rate": {"T0": 0.887, "T1": 0.9444, "T2": 0.9664}, "balance_ok": false, "balance_note": "พบความไม่สมดุลของตัวแปรเพศ (Chi-square = 6.9926, p = 0.0303) และ Differential Attrition (T0 = 88.70%)", "ols": {"r2": 0.6727, "terms": {"intercept": {"est": 6.8035, "se": 1.2547, "p": 0.0, "true": 1.5, "bias": 5.3035, "ci_ok": false}, "mascot": {"est": 1.9883, "se": 0.5482, "p": 0.0003, "true": 1.8, "bias": 0.1883, "ci_ok": true}, "artist": {"est": 2.2783, "se": 0.5823, "p": 0.0001, "true": 1.4, "bias": 0.8783, "ci_ok": true}, "g_fandom": {"est": 1.4621, "se": 1.1806, "p": 0.2156, "true": 0.6, "bias": 0.8621, "ci_ok": true}, "mascot_g": {"est": 7.4194, "se": 1.3469, "p": 0.0, "true": 6.4, "bias": 1.0194, "ci_ok": true}, "artist_g": {"est": 4.5512, "se": 0.9981, "p": 0.0, "true": 5.8, "bias": 1.2488, "ci_ok": true}, "income_k": {"est": 0.1368, "se": 0.0436, "p": 0.0017}, "familiarity": {"est": 0.7226, "se": 0.3167, "p": 0.0225}, "attachment": {"est": 0.9043, "se": 0.3105, "p": 0.0036}, "purchase_freq": {"est": 0.1129, "se": 0.1433, "p": 0.4305}}}, "logit": {"pseudo_r2": 0.1713, "n_obs": 293, "terms": {"intercept": {"est": -0.9037, "se": 0.7744, "p": 0.2432}, "mascot": {"est": 1.9319, "se": 0.5486, "p": 0.0004}, "artist": {"est": 0.6342, "se": 0.4446, "p": 0.1538}, "g_fandom": {"est": 0.9382, "se": 1.0043, "p": 0.3502}, "mascot_g": {"est": -1.1194, "se": 1.049, "p": 0.2859}, "artist_g": {"est": 0.3972, "se": 0.9971, "p": 0.6904}, "income_k": {"est": 0.0102, "se": 0.0187, "p": 0.5859}, "familiarity": {"est": 0.3667, "se": 0.2438, "p": 0.1325}, "attachment": {"est": 0.1364, "se": 0.2546, "p": 0.5922}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.8002, "se": 0.9652, "p": 0.0, "ci": [2.9085, 6.692]}, "wtp_ate_2_1": {"est": 0.5793, "se": 1.0288, "p": 0.5741, "ci": [-1.4371, 2.5957]}, "wtp_cate_2_0_g0": {"est": 1.9662, "se": 0.5928, "p": 0.0015, "ci": [0.8044, 3.1281]}, "wtp_cate_2_0_g1": {"est": 9.2822, "se": 1.2968, "p": 0.0, "ci": [6.7405, 11.824]}, "wtp_cate_2_1_g1": {"est": 2.4689, "se": 1.3073, "p": 0.0635, "ci": [-0.0934, 5.0311]}, "buy_ate_2_0": {"est": 0.17, "se": 0.0548, "p": 0.0023, "ci": [0.0626, 0.2774]}}}}};
+// === ตั้งค่า Google Apps Script Web App URL (วางลิงก์ที่ Deploy แล้วตรงนี้) ===
+const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwEwasFuWX_xiFuUp6fRNvS6UmQKID07i3jlUGgokALKw95SzAjjEEOw-bONN72Ocsd/exec";
+
+const MODEL = {"basePrice": 20.0, "scenarios": {"Scenario_1_Ideal": {"label": "Scenario 1: Ideal", "n_total": 360, "n_completed": 360, "manip_pass": 1.0, "complete_rate": {"T0": 1.0, "T1": 1.0, "T2": 1.0}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.8682, "terms": {"intercept": {"est": 1.6117, "se": 0.5563, "p": 0.0038}, "mascot": {"est": 2.0601, "se": 0.3599, "p": 0.0}, "artist": {"est": 2.2596, "se": 0.3885, "p": 0.0}, "g_fandom": {"est": 1.4989, "se": 0.6241, "p": 0.0163}, "mascot_g": {"est": 6.4032, "se": 0.5217, "p": 0.0}, "artist_g": {"est": 5.1936, "se": 0.5395, "p": 0.0}, "income_k": {"est": 0.0761, "se": 0.0105, "p": 0.0}, "familiarity": {"est": 0.7793, "se": 0.1541, "p": 0.0}, "attachment": {"est": 0.6202, "se": 0.1502, "p": 0.0}, "purchase_freq": {"est": 0.2381, "se": 0.0753, "p": 0.0016}}}, "logit": {"terms": {"intercept": {"est": 0.3553}, "mascot": {"est": 0.643}, "artist": {"est": 0.9225}, "g_fandom": {"est": 1.2269}, "mascot_g": {"est": 0.4916}, "artist_g": {"est": 0.9289}, "income_k": {"est": -0.0042}, "familiarity": {"est": 0.1288}, "attachment": {"est": -0.0125}}}, "ref_effects": {"wtp_ate_2_0": {"est": 5.3015}}}, "Scenario_2_Realistic": {"label": "Scenario 2: Realistic", "n_total": 360, "n_completed": 347, "manip_pass": 0.9194, "complete_rate": {"T0": 0.9655, "T1": 0.9535, "T2": 0.9739}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.7248, "terms": {"intercept": {"est": 1.5958, "se": 0.9097, "p": 0.0794}, "mascot": {"est": 2.1227, "se": 0.4487, "p": 0.0}, "artist": {"est": 1.7263, "se": 0.4404, "p": 0.0001}, "g_fandom": {"est": 3.0199, "se": 1.0236, "p": 0.0032}, "mascot_g": {"est": 5.1467, "se": 0.9316, "p": 0.0}, "artist_g": {"est": 5.0522, "se": 0.9315, "p": 0.0}, "income_k": {"est": 0.1296, "se": 0.0215, "p": 0.0}, "familiarity": {"est": 0.4822, "se": 0.2718, "p": 0.076}, "attachment": {"est": 0.6257, "se": 0.2562, "p": 0.0146}, "purchase_freq": {"est": 0.1108, "se": 0.1071, "p": 0.3006}}}, "logit": {"terms": {"intercept": {"est": -0.7464}, "mascot": {"est": 0.4602}, "artist": {"est": 0.0262}, "g_fandom": {"est": 0.2264}, "mascot_g": {"est": 1.7649}, "artist_g": {"est": 0.7329}, "income_k": {"est": 0.0225}, "familiarity": {"est": 0.1969}, "attachment": {"est": 0.2268}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.4991}}}, "Scenario_3_Adverse": {"label": "Scenario 3: Adverse", "n_total": 360, "n_completed": 336, "manip_pass": 0.8722, "complete_rate": {"T0": 0.887, "T1": 0.9444, "T2": 0.9664}, "balance_ok": false, "balance_note": "พบความไม่สมดุลของตัวแปรเพศ (Chi-square = 6.9926, p = 0.0303) และ Differential Attrition (T0 = 88.70%)", "ols": {"r2": 0.6727, "terms": {"intercept": {"est": 6.8035, "se": 1.2547, "p": 0.0}, "mascot": {"est": 1.9883, "se": 0.5482, "p": 0.0003}, "artist": {"est": 2.2783, "se": 0.5823, "p": 0.0001}, "g_fandom": {"est": 1.4621, "se": 1.1806, "p": 0.2156}, "mascot_g": {"est": 7.4194, "se": 1.3469, "p": 0.0}, "artist_g": {"est": 4.5512, "se": 0.9981, "p": 0.0}, "income_k": {"est": 0.1368, "se": 0.0436, "p": 0.0017}, "familiarity": {"est": 0.7226, "se": 0.3167, "p": 0.0225}, "attachment": {"est": 0.9043, "se": 0.3105, "p": 0.0036}, "purchase_freq": {"est": 0.1129, "se": 0.1433, "p": 0.4305}}}, "logit": {"terms": {"intercept": {"est": -0.9037}, "mascot": {"est": 1.9319}, "artist": {"est": 0.6342}, "g_fandom": {"est": 0.9382}, "mascot_g": {"est": -1.1194}, "artist_g": {"est": 0.3972}, "income_k": {"est": 0.0102}, "familiarity": {"est": 0.3667}, "attachment": {"est": 0.1364}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.8002}}}}};
 
 const DEFAULTS = {
   scenario: "Scenario_2_Realistic",
@@ -405,6 +520,31 @@ const DEFAULTS = {
 };
 
 let savedScenarios = [];
+let selectedScore = null;
+let studentProfile = { name: "", studentId: "" };
+let lastSimSummary = null;
+
+function showPage(page) {
+  ["pageRegister", "pageInput", "pageResult"].forEach(id => document.getElementById(id).classList.add("hidden"));
+  document.getElementById(page).classList.remove("hidden");
+
+  const p1 = document.getElementById("pill1");
+  const p2 = document.getElementById("pill2");
+  const p3 = document.getElementById("pill3");
+  [p1, p2, p3].forEach(el => { el.classList.remove("active", "done"); });
+
+  if (page === "pageRegister") {
+    p1.classList.add("active");
+  } else if (page === "pageInput") {
+    p1.classList.add("done");
+    p2.classList.add("active");
+  } else {
+    p1.classList.add("done");
+    p2.classList.add("done");
+    p3.classList.add("active");
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
 function mulberry32(a) {
   return function() {
@@ -414,16 +554,62 @@ function mulberry32(a) {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-
 function randn(rng) {
   let u = 0, v = 0;
   while (u === 0) u = rng();
   while (v === 0) v = rng();
   return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
 }
+function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
+function fmtMoney(v) { return (v > 0 ? "+" : "") + v.toFixed(2) + " ฿"; }
 
-function clamp(val, min, max) {
-  return Math.min(Math.max(val, min), max);
+// Step 1: Registration
+document.getElementById("gateForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("gateName").value.trim();
+  const studentId = document.getElementById("gateStudentId").value.trim();
+  if (!name || !studentId) {
+    document.getElementById("gateError").textContent = "กรุณากรอกทั้งชื่อ–นามสกุล และรหัสนักศึกษา";
+    return;
+  }
+  document.getElementById("gateError").textContent = "";
+  studentProfile = { name, studentId };
+  document.getElementById("userBadge").textContent = `${name} (${studentId})`;
+  document.getElementById("userChip").classList.remove("hidden");
+  showPage("pageInput");
+});
+
+document.getElementById("editUserBtn").addEventListener("click", () => {
+  document.getElementById("gateName").value = studentProfile.name;
+  document.getElementById("gateStudentId").value = studentProfile.studentId;
+  showPage("pageRegister");
+});
+
+// Range labels
+function updateRangeLabels() {
+  document.getElementById("fandomVal").textContent = Math.round(parseFloat(document.getElementById("fandomRange").value) * 100) + "%";
+  document.getElementById("famVal").textContent = parseFloat(document.getElementById("famRange").value).toFixed(1);
+  document.getElementById("attVal").textContent = parseFloat(document.getElementById("attRange").value).toFixed(1);
+  document.getElementById("freqVal").textContent = parseFloat(document.getElementById("freqRange").value).toFixed(1);
+}
+["fandomRange", "famRange", "attRange", "freqRange"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateRangeLabels);
+});
+
+// Build 0-10 score buttons
+const scoreGrid = document.getElementById("scoreGrid");
+for (let s = 0; s <= 10; s++) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "score-btn";
+  btn.textContent = String(s);
+  btn.addEventListener("click", () => {
+    selectedScore = s;
+    document.querySelectorAll(".score-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("selectedScoreText").textContent = `${s} / 10`;
+  });
+  scoreGrid.appendChild(btn);
 }
 
 function readInputs() {
@@ -436,22 +622,14 @@ function readInputs() {
   const freq = clamp(parseFloat(document.getElementById("freqRange").value), 1, 5);
   const volume = parseFloat(document.getElementById("volumeInput").value);
   const seed = parseInt(document.getElementById("seedInput").value, 10);
-
   const errors = [];
   if (!Number.isFinite(income_k) || income_k < 0 || income_k > 500) errors.push("รายได้ต้องอยู่ระหว่าง 0–500 พันบาท");
   if (!Number.isFinite(volume) || volume < 1 || volume > 10000000) errors.push("ปริมาณขายต้องอยู่ระหว่าง 1–10,000,000");
   if (!Number.isFinite(seed) || seed < 1) errors.push("Random Seed ต้องเป็นจำนวนเต็มบวก");
-
   return {
-    valid: errors.length === 0,
-    errors,
-    scenario,
-    presenter,
-    fandom,
+    valid: errors.length === 0, errors, scenario, presenter, fandom,
     income_k: Number.isFinite(income_k) ? clamp(income_k, 0, 500) : 25,
-    fam,
-    att,
-    freq,
+    fam, att, freq,
     volume: Number.isFinite(volume) ? clamp(volume, 1, 10000000) : 10000,
     seed: Number.isFinite(seed) ? Math.max(1, Math.floor(seed)) : 408
   };
@@ -460,35 +638,19 @@ function readInputs() {
 function predictWtpForGroup(sc, presenter, gVal, inp) {
   const t = sc.ols.terms;
   let y = t.intercept.est + t.g_fandom.est * gVal;
-  if (presenter === "T2") {
-    y += t.mascot.est + t.mascot_g.est * gVal;
-  } else if (presenter === "T1") {
-    y += t.artist.est + t.artist_g.est * gVal;
-  }
-  y += t.income_k.est * inp.income_k;
-  y += t.familiarity.est * inp.fam;
-  y += t.attachment.est * inp.att;
-  y += t.purchase_freq.est * inp.freq;
+  if (presenter === "T2") y += t.mascot.est + t.mascot_g.est * gVal;
+  else if (presenter === "T1") y += t.artist.est + t.artist_g.est * gVal;
+  y += t.income_k.est * inp.income_k + t.familiarity.est * inp.fam + t.attachment.est * inp.att + t.purchase_freq.est * inp.freq;
   return Math.max(0, y);
 }
 
 function predictBuyProb(sc, presenter, gVal, inp) {
   const t = sc.logit.terms;
   let z = t.intercept.est + t.g_fandom.est * gVal;
-  if (presenter === "T2") {
-    z += t.mascot.est + t.mascot_g.est * gVal;
-  } else if (presenter === "T1") {
-    z += t.artist.est + t.artist_g.est * gVal;
-  }
-  z += t.income_k.est * inp.income_k;
-  z += t.familiarity.est * inp.fam;
-  z += t.attachment.est * inp.att;
+  if (presenter === "T2") z += t.mascot.est + t.mascot_g.est * gVal;
+  else if (presenter === "T1") z += t.artist.est + t.artist_g.est * gVal;
+  z += t.income_k.est * inp.income_k + t.familiarity.est * inp.fam + t.attachment.est * inp.att;
   return 1 / (1 + Math.exp(-clamp(z, -20, 20)));
-}
-
-function fmtMoney(v) {
-  const sign = v > 0 ? "+" : "";
-  return sign + v.toFixed(2) + " ฿";
 }
 
 function drawBarChart(rows) {
@@ -496,111 +658,64 @@ function drawBarChart(rows) {
   const ctx = canvas.getContext("2d");
   const w = canvas.width, h = canvas.height;
   ctx.clearRect(0, 0, w, h);
-
   const pad = { top: 34, right: 24, bottom: 52, left: 62 };
-  const plotW = w - pad.left - pad.right;
-  const plotH = h - pad.top - pad.bottom;
-
+  const plotW = w - pad.left - pad.right, plotH = h - pad.top - pad.bottom;
   const maxVal = Math.max(12, ...rows.map(r => r.wtp)) * 1.18;
-
   ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i++) {
     const val = (maxVal / 4) * i;
     const y = pad.top + plotH - (val / maxVal) * plotH;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, y);
-    ctx.lineTo(w - pad.right, y);
-    ctx.stroke();
-
-    ctx.fillStyle = "#475569";
-    ctx.font = "12px sans-serif";
-    ctx.textAlign = "right";
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
+    ctx.fillStyle = "#475569"; ctx.font = "12px sans-serif"; ctx.textAlign = "right";
     ctx.fillText(val.toFixed(1) + " ฿", pad.left - 8, y + 4);
   }
-
   const colors = ["#64748b", "#2b547e", "#0f766e"];
-  const barSlot = plotW / rows.length;
-  const barW = Math.min(110, barSlot * 0.52);
-
+  const barSlot = plotW / rows.length, barW = Math.min(110, barSlot * 0.52);
   rows.forEach((r, idx) => {
     const x = pad.left + idx * barSlot + (barSlot - barW) / 2;
     const barH = (r.wtp / maxVal) * plotH;
     const y = pad.top + plotH - barH;
-
     ctx.fillStyle = colors[idx % colors.length];
     ctx.fillRect(x, y, barW, barH);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "bold 13px sans-serif";
-    ctx.textAlign = "center";
+    ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
     ctx.fillText("+" + r.wtp.toFixed(2) + " ฿", x + barW / 2, y - 8);
-
-    ctx.fillStyle = "#334155";
-    ctx.font = "12px sans-serif";
+    ctx.fillStyle = "#334155"; ctx.font = "12px sans-serif";
     ctx.fillText(r.label, x + barW / 2, h - 26);
     ctx.fillStyle = "#0f766e";
     ctx.fillText("P(Buy) " + (r.prob * 100).toFixed(1) + "%", x + barW / 2, h - 10);
   });
 }
 
-function updateRangeLabels() {
-  document.getElementById("fandomVal").textContent = Math.round(parseFloat(document.getElementById("fandomRange").value) * 100) + "%";
-  document.getElementById("famVal").textContent = parseFloat(document.getElementById("famRange").value).toFixed(1);
-  document.getElementById("attVal").textContent = parseFloat(document.getElementById("attRange").value).toFixed(1);
-  document.getElementById("freqVal").textContent = parseFloat(document.getElementById("freqRange").value).toFixed(1);
-}
-
-function markDirty() {
-  updateRangeLabels();
-  document.getElementById("dirtyBanner").classList.add("show");
-  document.getElementById("validationMsg").textContent = "ยังไม่ได้อัปเดตผลลัพธ์ — กดปุ่ม Run Simulation";
-}
-
-function flashKpis() {
-  const cards = document.querySelectorAll("#kpiGrid .kpi");
-  cards.forEach(c => {
-    c.classList.remove("flash");
-    void c.offsetWidth;
-    c.classList.add("flash");
-  });
-  setTimeout(() => {
-    cards.forEach(c => c.classList.remove("flash"));
-  }, 450);
-}
-
-function runSimulation() {
-  updateRangeLabels();
-  document.getElementById("dirtyBanner").classList.remove("show");
-
+function runAndShowResult() {
   const inp = readInputs();
   const vMsg = document.getElementById("validationMsg");
-  const nowStr = new Date().toLocaleTimeString("th-TH");
   if (!inp.valid) {
-    vMsg.innerHTML = '<span style="color:#b91c1c;font-weight:600;">' + inp.errors.join(" | ") + '</span>';
-  } else {
-    vMsg.innerHTML = `<span style="color:#0f766e;font-weight:600;">รันจำลองเสร็จสิ้น (${nowStr}) | Seed: ${inp.seed} (400 รอบ)</span>`;
+    vMsg.textContent = inp.errors.join(" | ");
+    return null;
   }
+  vMsg.textContent = "";
 
   const sc = MODEL.scenarios[inp.scenario];
   const banner = document.getElementById("statusBanner");
   if (inp.scenario === "Scenario_3_Adverse") {
     banner.className = "alert alert-err";
-    banner.innerHTML = "<strong>คำเตือนคุณภาพข้อมูล (Scenario 3 Adverse):</strong> " + sc.balance_note + " — ควรตีความผลด้วยความระมัดระวังสูง";
+    banner.innerHTML = "<strong>คำเตือนคุณภาพข้อมูล (Scenario 3 Adverse):</strong> " + sc.balance_note;
   } else if (inp.scenario === "Scenario_2_Realistic") {
     banner.className = "alert alert-warn";
-    banner.innerHTML = "<strong>สถานะข้อมูล (Scenario 2 Realistic):</strong> " + sc.balance_note + " | อัตราผ่าน Manipulation Check: " + (sc.manip_pass * 100).toFixed(2) + "% (ข้อมูลสังเคราะห์)";
+    banner.innerHTML = "<strong>สถานะข้อมูล (Scenario 2 Realistic):</strong> " + sc.balance_note + " | Manipulation Check: " + (sc.manip_pass * 100).toFixed(2) + "%";
   } else {
     banner.className = "alert alert-ok";
-    banner.innerHTML = "<strong>สถานะข้อมูล (Scenario 1 Ideal):</strong> " + sc.balance_note + " | อัตราผ่าน Manipulation Check: 100.00% (ข้อมูลสังเคราะห์)";
+    banner.innerHTML = "<strong>สถานะข้อมูล (Scenario 1 Ideal):</strong> " + sc.balance_note + " | Manipulation Check: 100.00%";
   }
+
+  document.getElementById("paramSummaryText").textContent =
+    `${sc.label} · ${inp.presenter} · แฟนคลับ ${Math.round(inp.fandom * 100)}% · รายได้ ${inp.income_k.toLocaleString("th-TH")}k · ขาย ${inp.volume.toLocaleString("th-TH")} ขวด · Seed ${inp.seed}`;
 
   const presenters = [
     { key: "T0", label: "T0: ไม่มีพรีเซนเตอร์" },
     { key: "T1", label: "T1: ศิลปินจริง GMMTV" },
     { key: "T2", label: "T2: มาสคอต GMMTV" }
   ];
-
   const rows = presenters.map(p => {
     const w0 = predictWtpForGroup(sc, p.key, 0, inp);
     const w1 = predictWtpForGroup(sc, p.key, 1, inp);
@@ -608,23 +723,18 @@ function runSimulation() {
     const b0 = predictBuyProb(sc, p.key, 0, inp);
     const b1 = predictBuyProb(sc, p.key, 1, inp);
     const prob = (1 - inp.fandom) * b0 + inp.fandom * b1;
-    const totalPrem = inp.volume * prob * wtp;
-    return { key: p.key, label: p.label, wtp, w0, w1, prob, b0, b1, totalPrem };
+    return { key: p.key, label: p.label, wtp, w0, w1, prob, totalPrem: inp.volume * prob * wtp };
   });
 
   const active = rows.find(r => r.key === inp.presenter);
   const t0 = rows.find(r => r.key === "T0");
   const t1 = rows.find(r => r.key === "T1");
+  const t2 = rows.find(r => r.key === "T2");
 
   const rng = mulberry32(inp.seed);
-  const seTerm = inp.presenter === "T2"
-    ? sc.ols.terms.mascot.se
-    : (inp.presenter === "T1" ? sc.ols.terms.artist.se : sc.ols.terms.intercept.se);
+  const seTerm = inp.presenter === "T2" ? sc.ols.terms.mascot.se : (inp.presenter === "T1" ? sc.ols.terms.artist.se : sc.ols.terms.intercept.se);
   const mcVals = [];
-  for (let i = 0; i < 400; i++) {
-    const drawWtp = Math.max(0, active.wtp + randn(rng) * seTerm);
-    mcVals.push(inp.volume * active.prob * drawWtp);
-  }
+  for (let i = 0; i < 400; i++) mcVals.push(inp.volume * active.prob * Math.max(0, active.wtp + randn(rng) * seTerm));
   mcVals.sort((a, b) => a - b);
   const p05 = mcVals[Math.floor(0.05 * mcVals.length)];
   const p95 = mcVals[Math.floor(0.95 * mcVals.length)];
@@ -638,8 +748,7 @@ function runSimulation() {
   document.getElementById("kpiTotalPrem").textContent = Math.round(active.totalPrem).toLocaleString("th-TH") + " ฿";
   document.getElementById("kpiRangeMc").textContent = "MC 90%: " + Math.round(p05).toLocaleString("th-TH") + "–" + Math.round(p95).toLocaleString("th-TH") + " ฿";
 
-  const tbody = document.getElementById("compTableBody");
-  tbody.innerHTML = rows.map(r => `
+  document.getElementById("compTableBody").innerHTML = rows.map(r => `
     <tr style="${r.key === inp.presenter ? 'background:#f0fdfa;font-weight:600;' : ''}">
       <td>${r.label}</td>
       <td class="num">+${r.wtp.toFixed(2)}</td>
@@ -649,7 +758,6 @@ function runSimulation() {
     </tr>
   `).join("");
 
-  const t2 = rows.find(r => r.key === "T2");
   const gRows = [
     { name: "กลุ่มแฟนคลับ GMMTV (G=1)", t0: t0.w1, t1: t1.w1, t2: t2.w1 },
     { name: "ผู้บริโภคทั่วไป (G=0)", t0: t0.w0, t1: t1.w0, t2: t2.w0 }
@@ -665,73 +773,102 @@ function runSimulation() {
     </tr>
   `).join("");
 
-  const diffFanVsArtist = t2.w1 - t1.w1;
-  const refAte = sc.ref_effects.wtp_ate_2_0.est;
   document.getElementById("resultNarrative").textContent =
     `ที่สัดส่วนแฟนคลับ ${Math.round(inp.fandom * 100)}% และรายได้ ${inp.income_k.toLocaleString("th-TH")} พันบาท: ` +
     `มาสคอตให้ WTP ส่วนเพิ่มสูงกว่ากลุ่มไม่มีพรีเซนเตอร์ ${fmtMoney(t2.wtp - t0.wtp)} ` +
-    `(อ้างอิง ATE_2,0 ในรายงาน = +${refAte.toFixed(2)} บาท) และในกลุ่มแฟนคลับต่างจากศิลปินจริง ${fmtMoney(diffFanVsArtist)} ` +
-    `จึงเหมาะใช้เป็นฐานประกอบการเจรจา IP Licensing เมื่อกลุ่มเป้าหมายมีฐานแฟนคลับเข้มข้น`;
+    `(อ้างอิง ATE_2,0 = +${sc.ref_effects.wtp_ate_2_0.est.toFixed(2)} บาท)`;
+
+  lastSimSummary = {
+    scenario: inp.scenario, presenter: inp.presenter, fandom: inp.fandom, seed: inp.seed,
+    wtp_active: active.wtp.toFixed(2), prob_active: (active.prob * 100).toFixed(1),
+    total_prem: Math.round(active.totalPrem)
+  };
 
   drawBarChart(rows);
-  flashKpis();
-  return { inp, active, t0, t1 };
+  showPage("pageResult");
+  return { inp, active };
 }
 
-function resetDefaults() {
-  document.getElementById("scenarioSelect").value = DEFAULTS.scenario;
-  document.getElementById("presenterSelect").value = DEFAULTS.presenter;
-  document.getElementById("fandomRange").value = DEFAULTS.fandom;
-  document.getElementById("incomeInput").value = DEFAULTS.income_k;
-  document.getElementById("famRange").value = DEFAULTS.fam;
-  document.getElementById("attRange").value = DEFAULTS.att;
-  document.getElementById("freqRange").value = DEFAULTS.freq;
-  document.getElementById("volumeInput").value = DEFAULTS.volume;
-  document.getElementById("seedInput").value = DEFAULTS.seed;
-  runSimulation();
-}
+document.getElementById("runBtn").addEventListener("click", runAndShowResult);
+document.getElementById("backToInputBtn").addEventListener("click", () => showPage("pageInput"));
 
-function saveScenario() {
-  const res = runSimulation();
-  const item = {
-    id: savedScenarios.length + 1,
-    label: `${res.inp.scenario.replace(/_/g, " ")} | ${res.inp.presenter} | G=${Math.round(res.inp.fandom*100)}%`,
-    wtp: res.active.wtp,
-    prob: res.active.prob,
-    prem: res.active.totalPrem
-  };
-  savedScenarios.unshift(item);
-  savedScenarios = savedScenarios.slice(0, 6);
-  renderSaved();
-}
-
-function renderSaved() {
-  const el = document.getElementById("savedList");
-  if (!savedScenarios.length) {
-    el.innerHTML = '<span class="hint">ยังไม่มีฉากทัศน์ที่บันทึก</span>';
-    return;
-  }
-  el.innerHTML = savedScenarios.map(s => `
-    <div class="saved-item">
-      <div><strong>#${s.id}</strong> ${s.label}</div>
-      <div style="white-space:nowrap;font-weight:600;color:var(--primary);">
-        +${s.wtp.toFixed(2)}฿ | ${(s.prob*100).toFixed(1)}% | ${Math.round(s.prem).toLocaleString("th-TH")}฿
-      </div>
-    </div>
-  `).join("");
-}
-
-document.getElementById("runBtn").addEventListener("click", runSimulation);
-document.getElementById("resetBtn").addEventListener("click", resetDefaults);
-document.getElementById("saveBtn").addEventListener("click", saveScenario);
-
-// แบบที่ 2: เปลี่ยนค่าแล้วจะยังไม่รันทันที แต่ขึ้นป้ายแจ้งเตือนให้กด Run Simulation
-["scenarioSelect", "presenterSelect", "fandomRange", "incomeInput", "famRange", "attRange", "freqRange", "volumeInput", "seedInput"].forEach(id => {
-  document.getElementById(id).addEventListener("input", markDirty);
-  document.getElementById(id).addEventListener("change", markDirty);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  Object.entries({
+    scenarioSelect: DEFAULTS.scenario, presenterSelect: DEFAULTS.presenter,
+    fandomRange: DEFAULTS.fandom, incomeInput: DEFAULTS.income_k,
+    famRange: DEFAULTS.fam, attRange: DEFAULTS.att, freqRange: DEFAULTS.freq,
+    volumeInput: DEFAULTS.volume, seedInput: DEFAULTS.seed
+  }).forEach(([id, val]) => { document.getElementById(id).value = val; });
+  updateRangeLabels();
+  document.getElementById("validationMsg").textContent = "";
 });
 
-runSimulation();
+document.getElementById("saveBtn").addEventListener("click", () => {
+  if (!lastSimSummary) return;
+  savedScenarios.unshift({
+    id: savedScenarios.length + 1,
+    label: `${lastSimSummary.scenario.replace(/_/g, " ")} | ${lastSimSummary.presenter} | G=${Math.round(lastSimSummary.fandom*100)}%`,
+    wtp: lastSimSummary.wtp_active, prob: lastSimSummary.prob_active, prem: lastSimSummary.total_prem
+  });
+  savedScenarios = savedScenarios.slice(0, 6);
+  document.getElementById("savedList").innerHTML = savedScenarios.map(s => `
+    <div class="saved-item">
+      <div><strong>#${s.id}</strong> ${s.label}</div>
+      <div style="white-space:nowrap;font-weight:600;color:var(--primary);">+${s.wtp}฿ | ${s.prob}% | ${Number(s.prem).toLocaleString("th-TH")}฿</div>
+    </div>
+  `).join("");
+});
+
+document.getElementById("submitEvalBtn").addEventListener("click", async () => {
+  const statusEl = document.getElementById("submitStatus");
+  if (!studentProfile.name || !studentProfile.studentId) {
+    statusEl.style.color = "#b91c1c";
+    statusEl.textContent = "กรุณากรอกชื่อ–นามสกุล และรหัสนักศึกษาก่อนส่ง";
+    showPage("pageRegister");
+    return;
+  }
+  if (selectedScore === null) {
+    statusEl.style.color = "#b91c1c";
+    statusEl.textContent = "กรุณาเลือกคะแนนประเมิน 0–10 ก่อนส่ง";
+    return;
+  }
+  if (!GOOGLE_SHEET_WEBAPP_URL) {
+    statusEl.style.color = "#b45309";
+    statusEl.textContent = "ยังไม่ได้ใส่ GOOGLE_SHEET_WEBAPP_URL ในไฟล์ index.html";
+    return;
+  }
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    name: studentProfile.name,
+    student_id: studentProfile.studentId,
+    score_0_10: selectedScore,
+    comment: document.getElementById("commentInput").value.trim(),
+    ...(lastSimSummary || {})
+  };
+
+  const btn = document.getElementById("submitEvalBtn");
+  btn.disabled = true;
+  btn.textContent = "กำลังส่ง...";
+  try {
+    await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    statusEl.style.color = "#15803d";
+    statusEl.textContent = `ส่งผลประเมิน (${selectedScore}/10) ของ ${studentProfile.name} เข้า Google Sheet เรียบร้อยแล้ว`;
+  } catch (err) {
+    statusEl.style.color = "#b91c1c";
+    statusEl.textContent = "ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "ส่งผลประเมินเข้า Google Sheet";
+  }
+});
+
+updateRangeLabels();
 </script>
 </body>
 </html>
