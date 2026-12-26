@@ -245,6 +245,14 @@ header {
   gap: 12px;
   flex-wrap: wrap;
 }
+
+    /* Evaluation log card */
+    .eval-log-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .eval-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+    @media (max-width: 640px) { .eval-summary-grid { grid-template-columns: 1fr; } }
+    .eval-stat { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .eval-stat .k { font-size: 0.8rem; color: var(--muted); }
+    .eval-stat .v { font-size: 1.35rem; font-weight: 700; color: var(--primary); margin-top: 2px; }
   </style>
 </head>
 <body>
@@ -286,9 +294,13 @@ header {
           <label for="gateName">ชื่อ–นามสกุล *</label>
           <input type="text" id="gateName" required placeholder="เช่น นางสาวสิริพรรณ ใจอินถา" />
         </div>
-        <div class="form-group" style="margin-bottom:16px;">
+        <div class="form-group" style="margin-bottom:12px;">
           <label for="gateStudentId">รหัสนักศึกษา *</label>
           <input type="text" id="gateStudentId" required placeholder="เช่น 671610xxx" />
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label for="gateUniversity">มหาวิทยาลัย</label>
+          <input type="text" id="gateUniversity" placeholder="เช่น มหาวิทยาลัยเชียงใหม่" />
         </div>
         <button type="submit" class="btn-primary" style="width:100%;">ถัดไป → ปรับค่าตัวแปร</button>
         <div id="gateError" class="hint" style="color:#b91c1c;margin-top:8px;"></div>
@@ -481,6 +493,43 @@ header {
       <div id="submitStatus" class="submit-status"></div>
     </div>
 
+    <!-- PARTICIPANT EVALUATION LOG -->
+    <div class="card" id="evalLogCard">
+      <div class="eval-log-head">
+        <div>
+          <h2 style="margin:0;border:none;padding:0;">ผู้เข้าทดลองใช้งาน</h2>
+          <div class="hint" style="margin:2px 0 0;">ผลประเมินที่บันทึกจากผู้ใช้งานจริงทั้งหมด (ไม่จำกัดจำนวน)</div>
+        </div>
+        <button type="button" class="btn-secondary" id="refreshEvalLogBtn" style="padding:7px 14px;font-size:0.86rem;">รีเฟรชข้อมูล</button>
+      </div>
+      <div class="eval-summary-grid">
+        <div class="eval-stat">
+          <div class="k">จำนวนผู้ทดลองใช้งาน</div>
+          <div class="v" id="evalCountText">0 คน</div>
+        </div>
+        <div class="eval-stat">
+          <div class="k">คะแนนเฉลี่ยรวม</div>
+          <div class="v"><span id="evalAvgText">0.00</span> <span style="font-size:0.9rem;color:var(--muted);font-weight:600;">/ 10.00</span></div>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ลำดับ</th>
+              <th>ชื่อ</th>
+              <th>รหัส</th>
+              <th class="num">คะแนน</th>
+              <th>เวลาที่ประเมิน</th>
+            </tr>
+          </thead>
+          <tbody id="evalLogTbody">
+            <tr><td colspan="5" style="text-align:center;color:var(--muted);">ยังไม่มีรายชื่อผู้ประเมิน</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div class="card">
       <h2>ฉากทัศน์ที่บันทึกไว้เพื่อเปรียบเทียบ</h2>
       <div id="savedList" class="saved-list"><span class="hint">ยังไม่มีฉากทัศน์ที่บันทึก</span></div>
@@ -508,6 +557,7 @@ header {
 <script>
 // === ตั้งค่า Google Apps Script Web App URL (วางลิงก์ที่ Deploy แล้วตรงนี้) ===
 const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwEwasFuWX_xiFuUp6fRNvS6UmQKID07i3jlUGgokALKw95SzAjjEEOw-bONN72Ocsd/exec";
+const EVAL_LOG_STORAGE_KEY = "econ408_dss_eval_log_v1";
 
 const MODEL = {"basePrice": 20.0, "scenarios": {"Scenario_1_Ideal": {"label": "Scenario 1: Ideal", "n_total": 360, "n_completed": 360, "manip_pass": 1.0, "complete_rate": {"T0": 1.0, "T1": 1.0, "T2": 1.0}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.8682, "terms": {"intercept": {"est": 1.6117, "se": 0.5563, "p": 0.0038}, "mascot": {"est": 2.0601, "se": 0.3599, "p": 0.0}, "artist": {"est": 2.2596, "se": 0.3885, "p": 0.0}, "g_fandom": {"est": 1.4989, "se": 0.6241, "p": 0.0163}, "mascot_g": {"est": 6.4032, "se": 0.5217, "p": 0.0}, "artist_g": {"est": 5.1936, "se": 0.5395, "p": 0.0}, "income_k": {"est": 0.0761, "se": 0.0105, "p": 0.0}, "familiarity": {"est": 0.7793, "se": 0.1541, "p": 0.0}, "attachment": {"est": 0.6202, "se": 0.1502, "p": 0.0}, "purchase_freq": {"est": 0.2381, "se": 0.0753, "p": 0.0016}}}, "logit": {"terms": {"intercept": {"est": 0.3553}, "mascot": {"est": 0.643}, "artist": {"est": 0.9225}, "g_fandom": {"est": 1.2269}, "mascot_g": {"est": 0.4916}, "artist_g": {"est": 0.9289}, "income_k": {"est": -0.0042}, "familiarity": {"est": 0.1288}, "attachment": {"est": -0.0125}}}, "ref_effects": {"wtp_ate_2_0": {"est": 5.3015}}}, "Scenario_2_Realistic": {"label": "Scenario 2: Realistic", "n_total": 360, "n_completed": 347, "manip_pass": 0.9194, "complete_rate": {"T0": 0.9655, "T1": 0.9535, "T2": 0.9739}, "balance_ok": true, "balance_note": "สมดุลครบทั้ง 8 ตัวแปร (p >= 0.05)", "ols": {"r2": 0.7248, "terms": {"intercept": {"est": 1.5958, "se": 0.9097, "p": 0.0794}, "mascot": {"est": 2.1227, "se": 0.4487, "p": 0.0}, "artist": {"est": 1.7263, "se": 0.4404, "p": 0.0001}, "g_fandom": {"est": 3.0199, "se": 1.0236, "p": 0.0032}, "mascot_g": {"est": 5.1467, "se": 0.9316, "p": 0.0}, "artist_g": {"est": 5.0522, "se": 0.9315, "p": 0.0}, "income_k": {"est": 0.1296, "se": 0.0215, "p": 0.0}, "familiarity": {"est": 0.4822, "se": 0.2718, "p": 0.076}, "attachment": {"est": 0.6257, "se": 0.2562, "p": 0.0146}, "purchase_freq": {"est": 0.1108, "se": 0.1071, "p": 0.3006}}}, "logit": {"terms": {"intercept": {"est": -0.7464}, "mascot": {"est": 0.4602}, "artist": {"est": 0.0262}, "g_fandom": {"est": 0.2264}, "mascot_g": {"est": 1.7649}, "artist_g": {"est": 0.7329}, "income_k": {"est": 0.0225}, "familiarity": {"est": 0.1969}, "attachment": {"est": 0.2268}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.4991}}}, "Scenario_3_Adverse": {"label": "Scenario 3: Adverse", "n_total": 360, "n_completed": 336, "manip_pass": 0.8722, "complete_rate": {"T0": 0.887, "T1": 0.9444, "T2": 0.9664}, "balance_ok": false, "balance_note": "พบความไม่สมดุลของตัวแปรเพศ (Chi-square = 6.9926, p = 0.0303) และ Differential Attrition (T0 = 88.70%)", "ols": {"r2": 0.6727, "terms": {"intercept": {"est": 6.8035, "se": 1.2547, "p": 0.0}, "mascot": {"est": 1.9883, "se": 0.5482, "p": 0.0003}, "artist": {"est": 2.2783, "se": 0.5823, "p": 0.0001}, "g_fandom": {"est": 1.4621, "se": 1.1806, "p": 0.2156}, "mascot_g": {"est": 7.4194, "se": 1.3469, "p": 0.0}, "artist_g": {"est": 4.5512, "se": 0.9981, "p": 0.0}, "income_k": {"est": 0.1368, "se": 0.0436, "p": 0.0017}, "familiarity": {"est": 0.7226, "se": 0.3167, "p": 0.0225}, "attachment": {"est": 0.9043, "se": 0.3105, "p": 0.0036}, "purchase_freq": {"est": 0.1129, "se": 0.1433, "p": 0.4305}}}, "logit": {"terms": {"intercept": {"est": -0.9037}, "mascot": {"est": 1.9319}, "artist": {"est": 0.6342}, "g_fandom": {"est": 0.9382}, "mascot_g": {"est": -1.1194}, "artist_g": {"est": 0.3972}, "income_k": {"est": 0.0102}, "familiarity": {"est": 0.3667}, "attachment": {"est": 0.1364}}}, "ref_effects": {"wtp_ate_2_0": {"est": 4.8002}}}}};
 
@@ -525,7 +575,7 @@ const DEFAULTS = {
 
 let savedScenarios = [];
 let selectedScore = null;
-let studentProfile = { name: "", studentId: "" };
+let studentProfile = { name: "", studentId: "", university: "" };
 let lastSimSummary = null;
 
 function showPage(page) {
@@ -567,18 +617,97 @@ function randn(rng) {
 function clamp(val, min, max) { return Math.min(Math.max(val, min), max); }
 function fmtMoney(v) { return (v > 0 ? "+" : "") + v.toFixed(2) + " ฿"; }
 
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function formatEvalTime(raw) {
+  if (!raw) return "-";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return String(raw);
+  const p = n => String(n).padStart(2, "0");
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${String((d.getFullYear() + 543) % 100).padStart(2, "0")} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function readLocalEvalLog() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(EVAL_LOG_STORAGE_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocalEvalLog(rows) {
+  try {
+    localStorage.setItem(EVAL_LOG_STORAGE_KEY, JSON.stringify(rows));
+  } catch {}
+}
+
+function renderEvalLog(rows) {
+  const list = Array.isArray(rows) ? rows : [];
+  const tbody = document.getElementById("evalLogTbody");
+  const countEl = document.getElementById("evalCountText");
+  const avgEl = document.getElementById("evalAvgText");
+  if (!tbody || !countEl || !avgEl) return;
+
+  countEl.textContent = `${list.length} คน`;
+  const scores = list.map(r => Number(r.score_0_10 ?? r.score)).filter(n => Number.isFinite(n));
+  const avg = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0;
+  avgEl.textContent = avg.toFixed(2);
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);">ยังไม่มีรายชื่อผู้ประเมิน</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((r, idx) => {
+    const scVal = Number(r.score_0_10 ?? r.score);
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td>${escapeHtml(r.name || "-")}</td>
+        <td>${escapeHtml(r.student_id || "-")}</td>
+        <td class="num">${Number.isFinite(scVal) ? scVal : "-"}</td>
+        <td>${escapeHtml(formatEvalTime(r.timestamp))}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+async function syncEvalLogFromSheet() {
+  const localRows = readLocalEvalLog();
+  renderEvalLog(localRows);
+  if (!GOOGLE_SHEET_WEBAPP_URL) return;
+  try {
+    const res = await fetch(`${GOOGLE_SHEET_WEBAPP_URL}?action=list`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const remoteRows = Array.isArray(data) ? data : (Array.isArray(data.rows) ? data.rows : []);
+    if (remoteRows.length) {
+      writeLocalEvalLog(remoteRows);
+      renderEvalLog(remoteRows);
+    }
+  } catch {
+    // ยังไม่มี doGet หรือติด CORS ให้คงรายชื่อในเครื่องไว้ตามเดิม
+  }
+}
+
 // Step 1: Registration
 document.getElementById("gateForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("gateName").value.trim();
   const studentId = document.getElementById("gateStudentId").value.trim();
+  const university = document.getElementById("gateUniversity").value.trim();
   if (!name || !studentId) {
     document.getElementById("gateError").textContent = "กรุณากรอกทั้งชื่อ–นามสกุล และรหัสนักศึกษา";
     return;
   }
   document.getElementById("gateError").textContent = "";
-  studentProfile = { name, studentId };
-  document.getElementById("userBadge").textContent = `${name} (${studentId})`;
+  studentProfile = { name, studentId, university };
+  document.getElementById("userBadge").textContent = university ? `${name} (${studentId}) · ${university}` : `${name} (${studentId})`;
   document.getElementById("userChip").classList.remove("hidden");
   showPage("pageInput");
 });
@@ -586,6 +715,7 @@ document.getElementById("gateForm").addEventListener("submit", (e) => {
 document.getElementById("editUserBtn").addEventListener("click", () => {
   document.getElementById("gateName").value = studentProfile.name;
   document.getElementById("gateStudentId").value = studentProfile.studentId;
+  document.getElementById("gateUniversity").value = studentProfile.university || "";
   showPage("pageRegister");
 });
 
@@ -790,6 +920,7 @@ function runAndShowResult() {
 
   drawBarChart(rows);
   showPage("pageResult");
+  syncEvalLogFromSheet();
   return { inp, active };
 }
 
@@ -823,6 +954,8 @@ document.getElementById("saveBtn").addEventListener("click", () => {
   `).join("");
 });
 
+document.getElementById("refreshEvalLogBtn").addEventListener("click", syncEvalLogFromSheet);
+
 document.getElementById("submitEvalBtn").addEventListener("click", async () => {
   const statusEl = document.getElementById("submitStatus");
   if (!studentProfile.name || !studentProfile.studentId) {
@@ -846,6 +979,7 @@ document.getElementById("submitEvalBtn").addEventListener("click", async () => {
     timestamp: new Date().toISOString(),
     name: studentProfile.name,
     student_id: studentProfile.studentId,
+    university: studentProfile.university || "",
     score_0_10: selectedScore,
     comment: document.getElementById("commentInput").value.trim(),
     ...(lastSimSummary || {})
@@ -861,8 +995,14 @@ document.getElementById("submitEvalBtn").addEventListener("click", async () => {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
+
+    const nextRows = [payload, ...readLocalEvalLog()];
+    writeLocalEvalLog(nextRows);
+    renderEvalLog(nextRows);
+
     statusEl.style.color = "#15803d";
     statusEl.textContent = `ส่งผลประเมิน (${selectedScore}/10) ของ ${studentProfile.name} เข้า Google Sheet เรียบร้อยแล้ว`;
+    setTimeout(syncEvalLogFromSheet, 1200);
   } catch (err) {
     statusEl.style.color = "#b91c1c";
     statusEl.textContent = "ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
@@ -873,6 +1013,7 @@ document.getElementById("submitEvalBtn").addEventListener("click", async () => {
 });
 
 updateRangeLabels();
+renderEvalLog(readLocalEvalLog());
 </script>
 </body>
 </html>
