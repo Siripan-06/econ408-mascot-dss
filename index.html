@@ -519,12 +519,13 @@ header {
               <th>ลำดับ</th>
               <th>ชื่อ</th>
               <th>รหัส</th>
+              <th>มหาวิทยาลัย</th>
               <th class="num">คะแนน</th>
               <th>เวลาที่ประเมิน</th>
             </tr>
           </thead>
           <tbody id="evalLogTbody">
-            <tr><td colspan="5" style="text-align:center;color:var(--muted);">ยังไม่มีรายชื่อผู้ประเมิน</td></tr>
+            <tr><td colspan="6" style="text-align:center;color:var(--muted);">ยังไม่มีรายชื่อผู้ประเมิน</td></tr>
           </tbody>
         </table>
       </div>
@@ -670,6 +671,7 @@ function renderEvalLog(rows) {
         <td>${idx + 1}</td>
         <td>${escapeHtml(r.name || "-")}</td>
         <td>${escapeHtml(r.student_id || "-")}</td>
+        <td>${escapeHtml(r.university || "-")}</td>
         <td class="num">${Number.isFinite(scVal) ? scVal : "-"}</td>
         <td>${escapeHtml(formatEvalTime(r.timestamp))}</td>
       </tr>
